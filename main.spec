@@ -13,7 +13,9 @@ a = Analysis(
         'keyboard',
         'src.GUI',
         'src.MouseMacro',
-        'src.KeyboardMacro'
+        'src.KeyboardMacro',
+        'src.PositionMacro',
+        'src.ConfigManager'
     ],
     hookspath=[],
     hooksconfig={},
