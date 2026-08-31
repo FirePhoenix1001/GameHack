@@ -28,7 +28,18 @@ class ConfigManager:
                 "hold_duration": 1.0,
                 "restore_pos": True
             }
-        ]
+        ],
+        "image_match_settings": {
+            "gallery_region": {"x": 100, "y": 500, "width": 800, "height": 250},
+            "sample_region": {"x": 400, "y": 200, "width": 200, "height": 200},
+            "hotkey": "space",
+            "mouse_action": "move",
+            "mouse_speed": 0.0,
+            "click_delay_ms": 50,
+            "confidence_threshold": 0.45,
+            "min_inliers": 6,
+            "auto_save_debug": False
+        }
     }
 
     def __init__(self, filename="config.json"):
@@ -56,19 +67,21 @@ class ConfigManager:
                     config["keyboard_rules"] = data["keyboard_rules"]
                 if "position_rules" in data and isinstance(data["position_rules"], list):
                     config["position_rules"] = data["position_rules"]
+                if "image_match_settings" in data and isinstance(data["image_match_settings"], dict):
+                    config["image_match_settings"].update(data["image_match_settings"])
             return config
         except Exception as e:
             print(f"讀取設定檔失敗，使用預設值: {e}")
             return self._get_default_copy()
 
     def save_config(self, config_data):
-        """儲存設定檔 (不儲存系統自動關閉計時等臨時狀態)"""
+        """儲存設定檔"""
         try:
-            # 確保資料格式安全
             save_payload = {
                 "mouse_settings": config_data.get("mouse_settings", self.DEFAULT_CONFIG["mouse_settings"]),
                 "keyboard_rules": config_data.get("keyboard_rules", self.DEFAULT_CONFIG["keyboard_rules"]),
-                "position_rules": config_data.get("position_rules", self.DEFAULT_CONFIG["position_rules"])
+                "position_rules": config_data.get("position_rules", self.DEFAULT_CONFIG["position_rules"]),
+                "image_match_settings": config_data.get("image_match_settings", self.DEFAULT_CONFIG["image_match_settings"])
             }
             with open(self.config_path, 'w', encoding='utf-8') as f:
                 json.dump(save_payload, f, ensure_ascii=False, indent=2)

@@ -65,5 +65,26 @@
       "hold_duration": 1.0,
       "restore_pos": true
     }
-  ]
+  ],
+  "image_match_settings": {
+    "gallery_region": {
+      "x": 694,
+      "y": 301,
+      "width": 771,
+      "height": 132
+    },
+    "sample_region": {
+      "x": 400,
+      "y": 200,
+      "width": 200,
+      "height": 200
+    },
+    "hotkey": "space",
+    "mouse_action": "move",
+    "mouse_speed": 0.0,
+    "click_delay_ms": 50,
+    "confidence_threshold": 0.45,
+    "min_inliers": 6,
+    "auto_save_debug": false
+  }
 }
