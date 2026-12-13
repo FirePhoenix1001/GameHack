@@ -130,13 +130,7 @@ class ImageMatcher:
             pts = np.float32([[0, 0], [0, h - 1], [w - 1, h - 1], [w - 1, 0]]).reshape(-1, 1, 2)
             dst_corners = cv2.perspectiveTransform(pts, M)
 
-            inlier_dst_pts = dst_pts[mask.ravel() == 1]
-            cx = float(np.mean(inlier_dst_pts[:, 0, 0]))
-            cy = float(np.mean(inlier_dst_pts[:, 0, 1]))
-
-            gh, gw = gallery_img.shape[:2]
-            cx = max(0.0, min(float(gw - 1), cx))
-            cy = max(0.0, min(float(gh - 1), cy))
+            cx, cy = self._target_center(M, mask, dst_pts, sample_img, gallery_img, dst_corners)
 
             confidence = min(1.0, 0.5 + (inliers_count / 40.0))
 
@@ -198,13 +192,7 @@ class ImageMatcher:
             pts = np.float32([[0, 0], [0, h - 1], [w - 1, h - 1], [w - 1, 0]]).reshape(-1, 1, 2)
             dst_corners = cv2.perspectiveTransform(pts, M)
 
-            inlier_dst_pts = dst_pts[mask.ravel() == 1]
-            cx = float(np.mean(inlier_dst_pts[:, 0, 0]))
-            cy = float(np.mean(inlier_dst_pts[:, 0, 1]))
-
-            gh, gw = gallery_img.shape[:2]
-            cx = max(0.0, min(float(gw - 1), cx))
-            cy = max(0.0, min(float(gh - 1), cy))
+            cx, cy = self._target_center(M, mask, dst_pts, sample_img, gallery_img, dst_corners)
 
             confidence = min(1.0, 0.5 + (inliers_count / 30.0))
             bbox_coords = [(float(pt[0][0]), float(pt[0][1])) for pt in dst_corners]
@@ -301,6 +289,25 @@ class ImageMatcher:
 
         except Exception as e:
             return MatchResult(success=False, algorithm="TemplateMatch", message=f"模板匹配異常: {e}")
+
+    @staticmethod
+    def _target_center(M, mask, dst_pts, sample_img, gallery_img, dst_corners) -> Tuple[float, float]:
+        """
+        目標中心點：優先用 Homography 把範例圖的正中心投影到圖庫上（特徵點集中在一側時也不會偏）；
+        若投影結果不合理（四角不是凸四邊形或中心落在圖庫外），退回用內點平均位置。
+        """
+        gh, gw = gallery_img.shape[:2]
+        h, w = sample_img.shape[:2]
+        center = cv2.perspectiveTransform(np.float32([[[w / 2.0, h / 2.0]]]), M)[0][0]
+        cx, cy = float(center[0]), float(center[1])
+        convex = cv2.isContourConvex(np.int32(dst_corners))
+        if not convex or not (0 <= cx < gw and 0 <= cy < gh):
+            inliers = dst_pts[mask.ravel() == 1]
+            cx = float(np.mean(inliers[:, 0, 0]))
+            cy = float(np.mean(inliers[:, 0, 1]))
+        cx = max(0.0, min(float(gw - 1), cx))
+        cy = max(0.0, min(float(gh - 1), cy))
+        return cx, cy
 
     def _create_feature_debug_image(
         self,

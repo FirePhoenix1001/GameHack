@@ -1,71 +1,43 @@
 {
+  "app_settings": {
+    "sound_enabled": true,
+    "topmost": true
+  },
   "mouse_settings": {
     "repeat_count": 1,
     "infinite_loop": true,
-    "playback_speed": 1.0
-  },
-  "keyboard_rules": [
-    [
-      "w",
-      "p",
-      "d",
-      0.05
-    ],
-    [
-      "s",
-      "/",
-      "d",
-      0.05
-    ],
-    [
-      "e",
-      "p",
-      "f",
-      0.05
-    ],
-    [
-      "c",
-      "/",
-      "f",
-      0.05
-    ],
-    [
-      "l",
-      "/",
-      "a",
-      0.05
-    ],
-    [
-      "g",
-      "h",
-      "j",
-      0.1
-    ]
-  ],
-  "position_rules": [
-    {
-      "trigger_key": "a",
-      "pos_x": 1388,
-      "pos_y": 877,
-      "mouse_button": "左鍵",
-      "action_mode": "click",
-      "click_count": 1,
-      "click_interval": 0.05,
-      "hold_duration": 1.0,
-      "restore_pos": true
-    },
-    {
-      "trigger_key": "d",
-      "pos_x": 1448,
-      "pos_y": 881,
-      "mouse_button": "左鍵",
-      "action_mode": "click",
-      "click_count": 1,
-      "click_interval": 0.05,
-      "hold_duration": 1.0,
-      "restore_pos": true
+    "playback_speed": 1.0,
+    "generator": {
+      "type": "vertical",
+      "x": 616,
+      "y": 398,
+      "width": 823,
+      "height": 286,
+      "cycle_time": 0.4,
+      "clockwise": true,
+      "random_speed": true,
+      "speed_variation": 0.6,
+      "points": 8,
+      "segment_time": 0.1,
+      "hold_button": "none"
     }
-  ],
+  },
+  "hotkey_settings": {
+    "page_only": {
+      "mouse": true,
+      "keyboard": true,
+      "position": true,
+      "match": true
+    },
+    "keys": {
+      "mouse_record": "f10",
+      "mouse_play": "f9",
+      "keyboard_toggle": "f10",
+      "position_toggle": "f7",
+      "position_capture": "f8",
+      "match_toggle": ""
+    }
+  },
   "image_match_settings": {
     "gallery_region": {
       "x": 694,
@@ -86,5 +58,139 @@
     "confidence_threshold": 0.45,
     "min_inliers": 6,
     "auto_save_debug": false
-  }
+  },
+  "keyboard_rules": [
+    {
+      "trigger": "w",
+      "steps": [
+        {
+          "key": "p",
+          "action": "hold",
+          "duration": 0.03,
+          "wait": 0.01
+        },
+        {
+          "key": "d",
+          "action": "hold",
+          "duration": 0.03,
+          "wait": 0.01
+        }
+      ]
+    },
+    {
+      "trigger": "s",
+      "steps": [
+        {
+          "key": "/",
+          "action": "hold",
+          "duration": 0.03,
+          "wait": 0.05
+        },
+        {
+          "key": "d",
+          "action": "hold",
+          "duration": 0.03,
+          "wait": 0.05
+        }
+      ]
+    },
+    {
+      "trigger": "e",
+      "steps": [
+        {
+          "key": "p",
+          "action": "hold",
+          "duration": 0.03,
+          "wait": 0.05
+        },
+        {
+          "key": "f",
+          "action": "hold",
+          "duration": 0.03,
+          "wait": 0.05
+        }
+      ]
+    },
+    {
+      "trigger": "c",
+      "steps": [
+        {
+          "key": "/",
+          "action": "hold",
+          "duration": 0.03,
+          "wait": 0.05
+        },
+        {
+          "key": "f",
+          "action": "hold",
+          "duration": 0.03,
+          "wait": 0.05
+        }
+      ]
+    },
+    {
+      "trigger": "l",
+      "steps": [
+        {
+          "key": "/",
+          "action": "hold",
+          "duration": 0.03,
+          "wait": 0.05
+        },
+        {
+          "key": "a",
+          "action": "hold",
+          "duration": 0.03,
+          "wait": 0.05
+        }
+      ]
+    },
+    {
+      "trigger": "r",
+      "steps": [
+        {
+          "key": "d",
+          "action": "tap",
+          "duration": 0.03,
+          "wait": 0.3
+        },
+        {
+          "key": "a",
+          "action": "tap",
+          "duration": 0.01,
+          "wait": 0.01
+        },
+        {
+          "key": "d",
+          "action": "tap",
+          "duration": 0.02,
+          "wait": 0.0
+        }
+      ]
+    }
+  ],
+  "position_rules": [
+    {
+      "trigger_key": "a",
+      "pos_x": 1388,
+      "pos_y": 877,
+      "mouse_button": "left",
+      "action_mode": "click",
+      "click_count": 1,
+      "click_interval": 0.05,
+      "hold_duration": 1.0,
+      "restore_pos": true
+    },
+    {
+      "trigger_key": "d",
+      "pos_x": 1448,
+      "pos_y": 881,
+      "mouse_button": "left",
+      "action_mode": "click",
+      "click_count": 1,
+      "click_interval": 0.05,
+      "hold_duration": 1.0,
+      "restore_pos": true
+    }
+  ]
 }
